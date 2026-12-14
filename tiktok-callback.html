@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collegamento TikTok – Bubolando Studio</title>
+  <style>
+    :root { color-scheme: dark; }
+    body { margin: 0; background: #07130d; color: #eef3ec;
+      font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      display: grid; place-items: center; min-height: 100vh; }
+    main { max-width: 520px; padding: 28px; text-align: center; }
+    h1 { color: #f1c444; font-size: 20px; }
+    a { color: #f1c444; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>Collegamento TikTok in corso…</h1>
+  <p>Sto passando il codice di autorizzazione all'app BUBOLANDO sul tuo PC.</p>
+  <p>Se non succede nulla, <a id="link" href="#">clicca qui</a>.</p>
+</main>
+<script>
+  // TikTok aggiunge ?code=...&state=... a questa pagina.
+  // Inoltriamo la stessa query al server locale di BUBOLANDO Studio.
+  var q = window.location.search || "";
+  var target = "http://127.0.0.1:8790/oauth/tiktok/callback" + q;
+  document.getElementById("link").href = target;
+  window.location.replace(target);
+</script>
+</body>
+</html>
